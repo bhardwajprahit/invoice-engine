@@ -123,7 +123,7 @@
   var isMobileViewport = window.matchMedia('(max-width: 800px)').matches;
 
   if (isMobileViewport && !forceDesktop) {
-    window.location.replace(new URL('mobile.html', window.location.href).href);
+    window.location.replace('/frontend/mobile.html');
   }
 })();
 </script>
