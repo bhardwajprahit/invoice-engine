@@ -532,6 +532,16 @@ def home():
     }
 
 
+@app.get("/mobile.html")
+def mobile_home():
+    mobile_file = FRONTEND_FOLDER / "mobile.html"
+
+    if not mobile_file.exists():
+        raise HTTPException(status_code=404, detail="Mobile homepage not found.")
+
+    return FileResponse(mobile_file)
+
+
 # ============================================================
 # HEALTH
 # ============================================================
