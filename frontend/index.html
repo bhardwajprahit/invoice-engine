@@ -115,5 +115,18 @@
     }
   }, true);
 </script>
+
+<script>
+(function () {
+  var params = new URLSearchParams(window.location.search);
+  var forceDesktop = params.get('desktop') === '1';
+  var isMobileViewport = window.matchMedia('(max-width: 800px)').matches;
+
+  if (isMobileViewport && !forceDesktop) {
+    window.location.replace(new URL('mobile.html', window.location.href).href);
+  }
+})();
+</script>
+
 </body>
 </html>
